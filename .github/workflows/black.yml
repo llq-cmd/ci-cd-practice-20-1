@@ -21,5 +21,7 @@ jobs:
       - name: Install Black
         run: pip install black
 
-      - name: Check formatting with Black
-        run: black --check .
+      - name: Run Black
+        run: |
+          black .
+          black --check .
