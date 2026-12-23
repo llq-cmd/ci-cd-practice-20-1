@@ -1,5 +1,18 @@
+import sys
+import types
 import unittest
 from unittest.mock import MagicMock, patch
+
+# Мокаем tkinter, чтобы тесты работали на Linux-сервере без GUI
+tk_mock = types.ModuleType("tkinter")
+tk_mock.Tk = object
+ttk_mock = types.ModuleType("tkinter.ttk")
+scrolledtext_mock = types.ModuleType("tkinter.scrolledtext")
+tk_mock.ttk = ttk_mock
+tk_mock.scrolledtext = scrolledtext_mock
+sys.modules["tkinter"] = tk_mock
+sys.modules["tkinter.ttk"] = ttk_mock
+sys.modules["tkinter.scrolledtext"] = scrolledtext_mock
 
 from main import CurrencyConverterApp
 
